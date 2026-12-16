@@ -1,0 +1,111 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #11111b;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+nav h2 {
+    color: #a78bfa;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.subtitle {
+    color: #a78bfa;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(40px, 7vw, 70px);
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #aaa;
+    max-width: 550px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.button {
+    background: #8b5cf6;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+.button:hover {
+    background: #a78bfa;
+}
+
+.songs-section {
+    padding: 50px 8%;
+}
+
+.song-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #1d1d2b;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+
+.song-card img {
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.song-info {
+    flex: 1;
+}
+
+.song-info p {
+    color: #aaa;
+    margin: 7px 0;
+}
+
+.song-info a {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
