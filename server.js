@@ -1,37 +1,32 @@
-//import express librarie
+// server.js: starts the app and CONNECTS the pieces. No business logic here.
 const express = require("express");
 
-//create a server application
+const MusicService = require("./services/MusicService");
+const createMusicRoutes = require("./routes/musicRoutes");
+
+// Import providers
+const AppleRSSProvider = require("./providers/AppleRSSProvider");
+const DeezerProvider = require("./providers/DeezerProvider");
+const FakeMusicProvider = require("./providers/FakeMusicProvider");
+
+// Create provider instances
+const appleProvider = new AppleRSSProvider();
+const deezerProvider = new DeezerProvider();
+const fakeProvider = new FakeMusicProvider();
+
+// Create the service
+const musicService = new MusicService({
+    apple: appleProvider,
+    deezer: deezerProvider,
+    fake: fakeProvider
+});
+
 const app = express();
 
-
-// Make public files accessible to user 
+// Make public files accessible to the user
 app.use(express.static("public"));
+// All API routes live under /api
+app.use("/api", createMusicRoutes(musicService));
 
-// Apple iTunes Top Songs RSS feed
-const RSS_URL =
-  "https://rss.applemarketingtools.com/api/v2/ca/music/most-played/10/songs.json";
-
-// API to retrieve the Top 10 songs
-app.get("/api/songs", async (req, res) => {
-
-  try {
-    const response = await fetch(RSS_URL);//send request to apple API,await: wait for the response 
-
-    if (!response.ok) { throw new Error("Apple RSS request failed");}//chech if http req was successful
-
-    const data = await response.json();//convert response to json
-
-    res.json(data.feed.results.slice(0, 10));// take first 10
-
-  } catch (error) {
-
-    console.error(error);
-    res.status(500).json({error: "Unable to retrieve songs"});
-  }
-});
-
-//configure server
-app.listen(3000, "0.0.0.0", () => {
-  console.log(`SOUNDWAVE running on http://localhost:3000`);
-});
+// Configure server
+app.listen(3000, "0.0.0.0", () => {console.log("SOUNDWAVE running on http://localhost:3000");});

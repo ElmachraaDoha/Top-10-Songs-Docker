@@ -104,6 +104,36 @@ h1 {
     text-decoration: none;
 }
 
+/* Music provider selection */
+
+.provider-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.provider-buttons button {
+    padding: 12px 25px;
+    border: 1px solid #6366f1;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.provider-buttons button:hover {
+    background: #6366f1;
+}
+
+.provider-buttons button.active {
+    background: #6366f1;
+    color: white;
+}
+
+
 footer {
     text-align: center;
     padding: 25px;
